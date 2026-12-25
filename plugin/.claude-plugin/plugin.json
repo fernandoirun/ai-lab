@@ -1,0 +1,9 @@
+{
+  "name": "lab",
+  "version": "0.1.0",
+  "description": "Skills, agents and guard rails for building an AI project against the clock.",
+  "author": { "name": "Fernando Irún", "url": "https://github.com/fernandoirun" },
+  "homepage": "https://github.com/fernandoirun/ai-lab",
+  "license": "MIT",
+  "keywords": ["hackathon", "agents", "evals", "rag", "prompt-injection"]
+}

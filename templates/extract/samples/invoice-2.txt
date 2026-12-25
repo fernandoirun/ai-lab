@@ -1,0 +1,13 @@
+Suministros Albor                              Factura 77/26
+Fecha 02-04-2026
+
+Cliente: Taller Mirasol
+
+3 x Tóner negro         41,00      123,00
+1 x Papel A4 (caja)     24,90       24,90
+
+Base imponible                     147,90
+IVA 21%                             31,06
+TOTAL                              188,96 EUR
+
+Nota: el total impreso no coincide con la suma (debería ser 178,96).

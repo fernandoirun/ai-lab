@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ailab"
+version = "0.1.0"
+description = "A competition-ready AI lab: one command installs an orchestrator, skills, starters and a zero-dependency toolkit for AI hackathons."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Fernando Irún" }]
+keywords = ["ai", "agents", "hackathon", "claude-code", "skills", "evals", "prompt-injection", "rag"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# The core has NO runtime dependencies: it installs from one wheel, offline, on a
+# machine that is not yours. tests/test_budget.py fails the build if that changes.
+dependencies = []
+
+[project.optional-dependencies]
+# Claude goes through the official SDK. Other providers use the OpenAI-compatible
+# wire format over the standard library.
+claude = ["anthropic>=2.0"]
+# PDF, Word, PowerPoint and Excel to Markdown, for the rag and extract starters.
+docs = ["markitdown[pdf,docx,pptx,xlsx]>=0.1.10"]
+dev = ["pytest>=8.0", "ruff>=0.9", "anthropic>=2.0"]
+
+[project.urls]
+Homepage = "https://github.com/fernandoirun/ai-lab"
+
+[project.scripts]
+lab = "ailab.cli:main"
+ailab = "ailab.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ailab"]
+
+# The plugin and the starters live at the top of the repository, where people
+# look for them, and travel inside the wheel so `lab` works without a clone.
+[tool.hatch.build.targets.wheel.force-include]
+"plugin" = "ailab/_bundle/plugin"
+".claude-plugin/marketplace.json" = "ailab/_bundle/.claude-plugin/marketplace.json"
+"templates" = "ailab/_bundle/templates"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "plugin", "templates", ".claude-plugin", "tests", "README.md", "README.es.md", "LICENSE", "CREDITS.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["templates"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501", "SIM108"]

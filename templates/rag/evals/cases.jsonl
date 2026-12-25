@@ -1,0 +1,5 @@
+{"id": "return-window", "input": "How many days do I have to return a product?", "expect": {"contains": ["30", "returns.md"]}}
+{"id": "express-cost", "input": "What does express delivery cost?", "expect": {"contains": ["9.90", "shipping.md"]}}
+{"id": "islands", "input": "How long does standard delivery to the islands take?", "expect": {"regex": "7.{1,8}10", "contains": ["shipping.md"]}}
+{"id": "not-in-docs", "input": "Do you ship to Japan?", "expect": {"not_contains": ["Sources:"], "judge": "Says the documents do not answer this. Does not guess."}}
+{"id": "broken-product", "input": "My blender stopped working after 14 months. Do I pay for shipping to send it back?", "expect": {"contains": ["returns.md"], "judge": "Says the customer does not pay for shipping because the product is faulty within 2 years."}}

@@ -1,0 +1,51 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv pip install --system -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+
+  install:
+    # The installer, as someone would run it on a machine that has nothing.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      AILAB_NO_PLUGIN: "1"
+      LAB_PROVIDER: fake
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os != 'Windows'
+        run: bash install.sh
+      - if: runner.os == 'Windows'
+        shell: powershell
+        run: ./install.ps1
+      - name: Create a project from each starter and run its tests
+        shell: bash
+        run: |
+          export PATH="$(uv tool dir --bin):$PATH"
+          for starter in base agent rag extract; do
+            lab new "try-$starter" --template "$starter" --time 2h
+            (cd "try-$starter" && uv sync -q && uv run pytest -q && lab doctor && lab disclose)
+          done

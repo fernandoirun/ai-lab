@@ -1,0 +1,13 @@
+FERRETERÍA DEL NORTE S.L.                      Invoice no. 2026-0418
+NIF B00000000                                  Date: 14/03/2026
+
+Bill to: Reformas Castillo
+
+Qty  Description                 Unit price    Amount
+ 10  Wall plug 8 mm box            3,20         32,00
+  2  Drill bit set                18,50         37,00
+  1  Delivery                     12,00         12,00
+
+                                  Subtotal      81,00
+                                  VAT 21%       17,01
+                                  TOTAL         98,01 EUR

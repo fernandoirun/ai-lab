@@ -1,0 +1,9 @@
+{
+  "name": "ai-lab",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  },
+  "postCreateCommand": "AILAB_NO_PATH=1 bash install.sh",
+  "remoteEnv": { "PATH": "${containerEnv:PATH}:/home/vscode/.local/bin" }
+}

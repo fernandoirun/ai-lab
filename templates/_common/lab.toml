@@ -1,0 +1,7 @@
+# Settings that are safe to commit. Keys go in .env.
+tape = "off"          # off | record | auto | replay   (change with `lab tape <mode>`)
+effort = "medium"
+
+[models]
+# smart = "..."       # the model for the hard calls
+# fast = "..."        # the cheap one for bulk work and judges

@@ -1,0 +1,2 @@
+{"id": "invoice-1", "input": "samples/invoice-1.txt", "expect": {"fields": {"number": "2026-0418", "date": "2026-03-14", "total": 98.01, "subtotal": 81.0, "lines.1.amount": 37.0, "needs_review": []}}}
+{"id": "invoice-2-total-is-wrong", "input": "samples/invoice-2.txt", "expect": {"fields": {"number": "77/26", "date": "2026-04-02", "total": 188.96}, "contains": ["subtotal plus tax is not the total"]}}

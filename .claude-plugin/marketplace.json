@@ -1,0 +1,14 @@
+{
+  "name": "ai-lab",
+  "owner": { "name": "Fernando Irún" },
+  "metadata": { "description": "A competition kit for AI events: skills, agents and guard rails for building under a deadline." },
+  "plugins": [
+    {
+      "name": "lab",
+      "source": "./plugin",
+      "description": "Skills, agents and guard rails for building an AI project against the clock.",
+      "version": "0.1.0",
+      "category": "development"
+    }
+  ]
+}
