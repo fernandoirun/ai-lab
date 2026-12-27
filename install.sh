@@ -31,7 +31,10 @@ fi
 source_="${AILAB_SOURCE:-}"
 if [ -z "$source_" ]; then
   here=""
-  case "${BASH_SOURCE[0]:-}" in */*) here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && { pwd -W 2>/dev/null || pwd; })" ;; esac   # -W: Git Bash on Windows
+  script="${BASH_SOURCE[0]:-}"            # empty when the script arrives through a pipe
+  if [ -n "$script" ] && [ -f "$script" ]; then
+    here="$(cd "$(dirname "$script")" && { pwd -W 2>/dev/null || pwd; })"   # -W: Git Bash on Windows
+  fi
   if [ -n "$here" ] && [ -f "$here/pyproject.toml" ]; then source_="$here"; else source_="git+$repo"; fi
 fi
 if [ ! -e "$source_" ] && ! have git; then

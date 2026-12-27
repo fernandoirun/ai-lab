@@ -20,9 +20,8 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: uv pip install --system -e ".[dev]"
-      - run: ruff check .
-      - run: pytest -q
+      - run: uv run --extra dev ruff check .
+      - run: uv run --extra dev pytest -q
 
   install:
     # The installer, as someone would run it on a machine that has nothing.
