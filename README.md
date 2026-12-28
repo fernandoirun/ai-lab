@@ -112,15 +112,14 @@ Events disagree about code written beforehand. Some forbid it, some allow it if 
 
 ## What has been checked
 
-- 167 tests pass on Windows 11 with Python 3.12. They cover the library, the command line, the hooks and the four starters, and 45 of them come from an independent review done before the first commit.
+- 167 tests pass on Windows, macOS and Linux, with Python 3.11 and 3.13. They cover the library, the command line, the hooks and the four starters, and 45 of them come from an independent review done before the first commit.
 - The Claude adapter is tested with the real `anthropic` SDK (2.25) against a local stand-in server, and the OpenAI adapter the same way.
-- Both installers were run on Windows (PowerShell 5.1 and Git Bash) in an isolated folder, including a real plugin install into a temporary Claude Code configuration.
+- The installer runs on clean Windows, macOS and Linux machines on every push. After it, each starter is created, installed and tested. On Windows I also ran a real plugin install into a temporary Claude Code configuration.
 - `claude plugin validate --strict` passes for the plugin and for the marketplace file.
 
 What has not been checked yet:
 
 - No call to a real model has been made with this code. The machine I built it on had no API key. `lab doctor --live` makes one small call and is the first thing to run with a key.
-- macOS and Linux. The workflow in `.github/workflows/ci.yml` tests both and runs the installer on them, and it has not run yet.
 - The skills have been validated and read, and not yet used through a whole event.
 
 ## Notes

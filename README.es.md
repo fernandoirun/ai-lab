@@ -112,15 +112,14 @@ Los eventos no se ponen de acuerdo sobre el código hecho antes. Unos lo prohíb
 
 ## Qué está comprobado
 
-- Pasan 167 pruebas en Windows 11 con Python 3.12. Cubren la librería, la línea de órdenes, los ganchos y las cuatro plantillas, y 45 salen de una revisión independiente hecha antes del primer commit.
+- Pasan 167 pruebas en Windows, macOS y Linux, con Python 3.11 y 3.13. Cubren la librería, la línea de órdenes, los ganchos y las cuatro plantillas, y 45 salen de una revisión independiente hecha antes del primer commit.
 - El adaptador de Claude se prueba con el SDK real `anthropic` (2.25) contra un servidor local que hace de servicio, y el de OpenAI igual.
-- Los dos instaladores se han ejecutado en Windows (PowerShell 5.1 y Git Bash) en una carpeta aislada, con una instalación real del plugin en una configuración temporal de Claude Code.
+- El instalador se ejecuta en equipos limpios con Windows, macOS y Linux cada vez que se sube un cambio. Después se crea, se instala y se prueba cada plantilla. En Windows hice además una instalación real del plugin en una configuración temporal de Claude Code.
 - `claude plugin validate --strict` pasa para el plugin y para el fichero del catálogo.
 
 Lo que todavía no está comprobado:
 
 - Con este código no se ha hecho ninguna llamada a un modelo de verdad. El equipo donde lo hice no tenía clave. `lab doctor --live` hace una llamada pequeña y es lo primero que hay que lanzar cuando haya una.
-- macOS y Linux. El flujo de `.github/workflows/ci.yml` prueba los dos y ejecuta el instalador en ellos, y aún no ha corrido.
 - Las skills están validadas y leídas, pero todavía no las he usado en un evento entero.
 
 ## Notas
