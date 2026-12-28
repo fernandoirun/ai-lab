@@ -34,7 +34,8 @@ if ((-not (Test-Path $source)) -and (-not (Have 'git'))) {
     throw 'git is needed to install from GitHub. Install it (winget install Git.Git) or run this script from a copy of the repository.'
 }
 Say "installing the lab command from $source"
-uv tool install --force --quiet "ailab[claude,docs] @ $source"
+# A fixed Python: left alone, uv picks the newest one, and libraries take months to support it.
+uv tool install --force --quiet --python 3.12 "ailab[claude,docs] @ $source"
 if ($LASTEXITCODE -ne 0) { throw 'uv could not install the kit (see the message above).' }
 
 $bin = (uv tool dir --bin).Trim()

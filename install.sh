@@ -42,7 +42,8 @@ if [ ! -e "$source_" ] && ! have git; then
   exit 1
 fi
 say "installing the lab command from $source_"
-uv tool install --force --quiet "ailab[claude,docs] @ $source_"
+# A fixed Python: left alone, uv picks the newest one, and libraries take months to support it.
+uv tool install --force --quiet --python 3.12 "ailab[claude,docs] @ $source_"
 
 bin="$(uv tool dir --bin)"
 lab() { "$bin/lab" "$@"; }          # by full path: this shell's PATH may not have it yet

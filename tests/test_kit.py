@@ -212,7 +212,7 @@ def test_every_starter_is_listed_with_a_description():
 
 def test_new_project_has_its_rules_settings_and_a_manifest(tmp_path):
     root = workspace.new("demo-day", template="base", into=tmp_path, duration="24h", git=False)
-    for name in ("AGENTS.md", "CLAUDE.md", ".gitignore", ".env.example", "lab.toml", "BRIEF.md", "DEMO.md",
+    for name in ("AGENTS.md", "CLAUDE.md", ".gitignore", ".env.example", ".python-version", "lab.toml", "BRIEF.md", "DEMO.md",
                  ".claude/settings.json", "pyproject.toml", "src/demo_day/app.py", "tests/test_app.py"):
         assert (root / name).is_file(), name
     assert "{{" not in "".join(p.read_text(encoding="utf-8") for p in root.rglob("*") if p.is_file())
