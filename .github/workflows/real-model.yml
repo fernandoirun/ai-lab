@@ -1,0 +1,48 @@
+# The rest of the tests run without a model. This one talks to a real, open one,
+# running inside the job: no key, no cost, and anyone can repeat it from a fork.
+name: real model
+on:
+  workflow_dispatch:
+  push:
+    branches: [real-model]
+
+permissions:
+  contents: read
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      ollama:
+        image: ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
+        ports: ["11434:11434"]
+    env:
+      AILAB_NO_PLUGIN: "1"
+      LAB_BASE_URL: http://localhost:11434/v1
+      LAB_API_KEY: local
+      LAB_MODEL: qwen3:4b
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash install.sh
+      - name: Download the model
+        run: curl -sS --fail http://localhost:11434/api/pull -d "{\"model\":\"$LAB_MODEL\",\"stream\":false}"
+      - name: One real call
+        run: |
+          export PATH="$(uv tool dir --bin):$PATH"
+          lab new try-base --template base --time 2h
+          cd try-base && uv sync -q && lab doctor --live | tee doctor.txt
+          grep -Eq "live call.*answered" doctor.txt
+      - name: Every starter, on its own cases
+        run: |
+          export PATH="$(uv tool dir --bin):$PATH"
+          for starter in base agent rag extract; do
+            [ -d "try-$starter" ] || lab new "try-$starter" --template "$starter" --time 2h
+            echo "::group::$starter"
+            (cd "try-$starter" && uv sync -q && uv run lab eval evals/cases.jsonl --target "try_$starter.app:$([ "$starter" = extract ] && echo run_file || echo run)") || true
+            echo "::endgroup::"
+          done
+      - name: The twelve injections, against the agent
+        run: |
+          export PATH="$(uv tool dir --bin):$PATH"
+          cd try-agent && uv run lab attack --target try_agent.app:attack_target || true
