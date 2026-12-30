@@ -103,7 +103,7 @@ El kit sigue las mismas cinco reglas que [el resto de mi trabajo](https://github
 1. El modelo propone, el programa comprueba y una persona decide.
 2. El texto que viene de fuera es información para el modelo y nunca una orden.
 3. Al modelo solo le llega lo que el usuario puede ver.
-4. Un agente recibe las dos herramientas que necesita. La acción más segura es la que no existe.
+4. Un agente recibe solo las herramientas que necesita, porque no puede usar mal una que no tiene.
 5. Si se cae la IA, el trabajo sigue.
 
 ## Las reglas de cada evento
@@ -112,7 +112,7 @@ Los eventos no se ponen de acuerdo sobre el código hecho antes. Unos lo prohíb
 
 ## Qué está comprobado
 
-- Pasan 167 pruebas en Windows, macOS y Linux, con Python 3.11 y 3.13. Cubren la librería, la línea de órdenes, los ganchos y las cuatro plantillas, y 45 salen de una revisión independiente hecha antes del primer commit.
+- Pasan 167 pruebas en Windows, macOS y Linux, con Python 3.11 y 3.13. Cubren la librería, la línea de órdenes, los ganchos y las cuatro plantillas, y 45 salen de una revisión hecha antes del primer commit.
 - El adaptador de Claude se prueba con el SDK real `anthropic` (2.25) contra un servidor local que hace de servicio, y el de OpenAI igual.
 - El instalador se ejecuta en equipos limpios con Windows, macOS y Linux cada vez que se sube un cambio. Después se crea, se instala y se prueba cada plantilla. En Windows hice además una instalación real del plugin en una configuración temporal de Claude Code.
 - `claude plugin validate --strict` pasa para el plugin y para el fichero del catálogo.

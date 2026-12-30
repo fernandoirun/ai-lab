@@ -103,7 +103,7 @@ The kit follows the same five rules as [the rest of my work](https://github.com/
 1. The model proposes, the program checks, and a person decides.
 2. Text from outside is information for the model and never an order.
 3. The model only receives what the user is allowed to see.
-4. An agent gets the two tools it needs. The safest action is the one that does not exist.
+4. An agent only gets the tools it needs, because it cannot misuse one it does not have.
 5. If the AI is down, the work goes on.
 
 ## Event rules
@@ -112,7 +112,7 @@ Events disagree about code written beforehand. Some forbid it, some allow it if 
 
 ## What has been checked
 
-- 167 tests pass on Windows, macOS and Linux, with Python 3.11 and 3.13. They cover the library, the command line, the hooks and the four starters, and 45 of them come from an independent review done before the first commit.
+- 167 tests pass on Windows, macOS and Linux, with Python 3.11 and 3.13. They cover the library, the command line, the hooks and the four starters, and 45 of them come from a review done before the first commit.
 - The Claude adapter is tested with the real `anthropic` SDK (2.25) against a local stand-in server, and the OpenAI adapter the same way.
 - The installer runs on clean Windows, macOS and Linux machines on every push. After it, each starter is created, installed and tested. On Windows I also ran a real plugin install into a temporary Claude Code configuration.
 - `claude plugin validate --strict` passes for the plugin and for the marketplace file.
