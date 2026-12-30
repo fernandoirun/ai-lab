@@ -1,8 +1,7 @@
 # Credits
 
 Before writing this kit I read how other people set up their environments for
-building with AI. No code was copied from any of these projects. What I took are
-ideas, and this is where each one came from.
+building with AI. I took ideas from these projects, but no code.
 
 ## Skills and plugins
 
@@ -15,7 +14,7 @@ ideas, and this is where each one came from.
 
 - [navin-oss/hackathon-project-factory](https://github.com/navin-oss/hackathon-project-factory) (MIT). Reviewing your own project the way the jury will, and ranking the fixes by points gained for the time they take. That became the `judge` skill and agent.
 - [MLH hackathon rules](https://guide.mlh.io/general-information/judging-and-submissions/rules-for-your-hackathon), the [AI Tinkerers handbook](https://nashville.aitinkerers.org/hackathons/h_qDGO8VLY8QE/handbook) and the [TechCrunch Disrupt rules](https://techcrunch.com/events/disrupt-europe-berlin-hackathon/disrupt-europe-hackathon-rules). They disagree about code written before the event, which is why `lab disclose` and `--from-scratch` exist.
-- [JetBrains, notes from the judging table](https://blog.jetbrains.com/ai/2026/06/how-to-win-a-hackathon-notes-from-the-judging-table/). The weight the first thirty seconds of a pitch carry, and a working demo over an ambitious one.
+- [JetBrains, notes from the judging table](https://blog.jetbrains.com/ai/2026/06/how-to-win-a-hackathon-notes-from-the-judging-table/). The first thirty seconds of a pitch count a lot, and a demo that works is better than an ambitious one.
 
 ## Security and evaluation
 
