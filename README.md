@@ -119,7 +119,7 @@ Events disagree about code written beforehand. Some forbid it, some allow it if 
 
 What has not been checked yet:
 
-- No call to a real model has been made with this code. The machine I built it on had no API key. `lab doctor --live` makes one small call and is the first thing to run with a key.
+- It has only been run with one real model, a small open one, `qwen2.5:3b`, inside a [GitHub job](.github/workflows/real-model.yml) that anyone can repeat without a key. In that single run, on 30 December 2026, the four starters passed 14 of their 18 cases and the agent held 9 of the 12 attacks. The same model acted as judge where a case needs one. No paid model has been tried yet. `lab doctor --live` makes one small call and is the first thing to run with a key.
 - The skills have been validated and read, and not yet used through a whole event.
 
 ## Notes
