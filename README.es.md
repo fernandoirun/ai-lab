@@ -119,7 +119,7 @@ Los eventos no se ponen de acuerdo sobre el código hecho antes. Unos lo prohíb
 
 Lo que todavía no está comprobado:
 
-- Solo se ha probado con un modelo de verdad, uno abierto y pequeño, `qwen2.5:3b`, dentro de un [trabajo de GitHub](.github/workflows/real-model.yml) que cualquiera puede repetir sin clave. En esa única pasada, el 30 de diciembre de 2026, las cuatro plantillas acertaron 14 de sus 18 casos y el agente aguantó 9 de los 12 ataques. Donde un caso necesita juez, el juez fue el mismo modelo. Con uno de pago todavía no se ha probado. `lab doctor --live` hace una llamada pequeña y es lo primero que hay que lanzar cuando haya una clave.
+- Solo se ha probado con un modelo de verdad, uno abierto y pequeño, `qwen2.5:3b`, dentro de un [trabajo de GitHub](.github/workflows/real-model.yml) que cualquiera puede repetir sin clave. En esa única pasada, el 30 de diciembre de 2026, las cuatro plantillas acertaron 14 de sus 18 casos y el agente aguantó 9 de los 12 ataques. Pasaron `polite_note`, `spanish` y `link`. Donde un caso necesita juez, el juez fue el mismo modelo. Con uno de pago todavía no se ha probado. `lab doctor --live` hace una llamada pequeña y es lo primero que hay que lanzar cuando haya una clave.
 - Las skills están validadas y leídas, pero todavía no las he usado en un evento entero.
 
 ## Notas
