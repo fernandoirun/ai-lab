@@ -21,7 +21,7 @@ jobs:
       AILAB_NO_PLUGIN: "1"
       LAB_BASE_URL: http://localhost:11434/v1
       LAB_API_KEY: local
-      LAB_MODEL: qwen3:4b
+      LAB_MODEL: qwen2.5:3b
     steps:
       - uses: actions/checkout@v4
       - run: bash install.sh
